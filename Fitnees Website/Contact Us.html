@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Contact Us</title>
+
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fc;
+      color: #222;
+    }
+
+    /* ========= HEADER ========= */
+    header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .logo img {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ff4b2b;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      color: #555;
+    }
+
+    /* ========= CONTACT SECTION ========= */
+    .contact {
+      background-color: #fff;
+      margin: 50px auto;
+      max-width: 1000px;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact img.hero {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .contact-info .box {
+      flex: 1 1 45%;
+      margin-bottom: 20px;
+    }
+
+    .contact-info h3 {
+      font-size: 18px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .contact h2 {
+      color: #ff4b2b;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .contact small {
+      display: block;
+      margin-bottom: 20px;
+      color: #666;
+    }
+
+    .contact-details {
+      background: #f1f1f1;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-top: 15px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .contact-details b {
+      color: #000;
+    }
+
+    /* ========= FOOTER ========= */
+    footer {
+      background-color: #111;
+      color: #ccc;
+      padding: 50px 0 20px 0;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      padding: 0 40px;
+    }
+
+    .footer-logo img {
+      width: 70px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .footer-container h3 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .footer-container a {
+      display: block;
+      text-decoration: none;
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    .footer-container a:hover {
+      color: #ff4b2b;
+    }
+
+    .social-icons a {
+      color: #ccc;
+      font-size: 18px;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #ff4b2b;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 13px;
+      border-top: 1px solid #444;
+      padding-top: 15px;
+      margin-top: 30px;
+      color: #aaa;
+    }
+
+    .footer-bottom a {
+      color: #ff4b2b;
+      text-decoration: none;
+    }
+
+    @media(max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      .contact-info {
+        flex-direction: column;
+      }
+      .contact-info .box {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">
+      <img src="Gympossible _ Snapchat 1.jpg" alt="Fitness Logo">
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Tracking</a></li>
+        <li><a href="#">Subscriptions</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#" class="active">Contact us</a></li>
+      </ul>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search programs">
+      <button>🔍</button>
+    </div>
+  </header>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact">
+    <img src="AG LOAN CUSTOMER CARE NUMBER@__7586031342__8797784804__@ 2.jpg" class="hero" alt="Customer Support">
+
+    <div class="contact-info">
+      <div class="box">
+        <h3>📍 Address:</h3>
+        <p>123 Creative Learn Street, Roman City, TX 54321</p>
+      </div>
+      <div class="box">
+        <h3>👥 Follow Us:</h3>
+        <p>[Instagram , Facebook]</p>
+        <div class="social-icons">
+          <a href="#">🌐</a>
+          <a href="#">📷</a>
+          <a href="#">📘</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-details">
+      📞 Need help? Our trainers are here: <b>+91-98765 43210</b><br>
+      💬 Fitness guidance, 24/7 — Call <b>+91-98765 43210</b><br>
+      ❓ Questions about memberships? Reach us at <b>+91-98765 43210</b>
+    </div>
+
+    <h2>We’re here to help your Fitness glow!</h2>
+    <small>
+      Have questions about our training, activities, or nutrition advice? Our team is happy to assist you.<br>
+      Whether you’re looking for course recommendations, facing technical issues, or just want to share your thoughts — we’d love to hear from you.
+    </small>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-container">
+
+      <div class="footer-logo">
+        <img src="Gympossible _ Snapchat 1.jpg" alt="Logo">
+        <p>Fitness Center</p>
+      </div>
+
+      <div>
+        <h3>About Us</h3>
+        <a href="#">Who We Are</a>
+        <a href="#">Our Mission</a>
+        <a href="#">How It Works</a>
+        <a href="#">Success</a>
+        <a href="#">Courses</a>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#">Browse</a>
+        <a href="#">Packages</a>
+        <a href="#">Categories</a>
+        <a href="#">Support</a>
+        <a href="#">Blog</a>
+      </div>
+
+      <div>
+        <h3>Feature</h3>
+        <a href="#">HIIT</a>
+        <a href="#">Strength Yoga</a>
+        <a href="#">Cardio</a>
+        <a href="#">Cycling</a>
+      </div>
+
+      <div>
+        <h3>Contact & Social</h3>
+        <p>123 Saik Street, Chennai, TN</p>
+        <p>📞 +91-78697890688</p>
+        <p>📧 Fitness@fitnesscenter.com</p>
+        <div class="social-icons">
+          <a href="#">🌐</a>
+          <a href="#">📷</a>
+          <a href="#">📘</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Fitness Center. All rights reserved. |
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the active nav item dynamically
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      if (link.textContent.trim() === "Contact us") {
+        link.classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>

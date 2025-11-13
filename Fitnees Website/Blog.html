@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Blog</title>
+    <style>
+        /* CSS from style.css goes here */
+        :root {
+            --primary-color: #007bff; /* Bright blue for emphasis, like a fitness brand */
+            --secondary-color: #555;
+            --text-color: #333;
+            --light-bg: #f7f7f7;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styling */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            padding: 10px 15px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .main-nav ul li a.active, 
+        .main-nav ul li a:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .search-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 20px; /* More rounded search bar */
+            overflow: hidden;
+            background-color: white;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 8px 15px;
+            outline: none;
+            flex-grow: 1;
+        }
+
+        .search-box button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .user-profile {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #ddd; /* Placeholder for user image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8em;
+            overflow: hidden;
+        }
+
+        /* Main Blog Content */
+        .blog-main {
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        /* Top Post Card */
+        .top-post-card {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .post-image-area {
+            flex: 1;
+            max-width: 350px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .post-image-area img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .post-content {
+            flex: 2;
+        }
+
+        .post-content h3 {
+            color: var(--primary-color);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .guide-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* Feature Section (Two Column Layout) */
+        .feature-section {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .feature-image {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .feature-list {
+            flex: 1;
+        }
+
+        .feature-list h3 {
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .feature-list ol {
+            padding-left: 20px;
+            margin-top: 15px;
+            color: #444;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+        }
+
+        /* Footer Styling */
+        .site-footer {
+            background: #222;
+            color: white;
+            padding-top: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-column h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 0.9em;
+        }
+
+        .copyright-bar {
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid #444;
+            font-size: 0.9em;
+        }
+
+        /* Simple Media Query for basic responsiveness */
+        @media (max-width: 768px) {
+            .header-content, .top-post-card, .feature-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav ul {
+                display: none; /* Hide for simple mobile view */
+            }
+            .search-user {
+                margin-top: 15px;
+            }
+            .post-image-area, .feature-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">💪 FITNESS</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Programs</a></li>
+                    <li><a href="#">Tracking</a></li>
+                    <li><a href="#">Subscriptions</a></li>
+                    <li><a href="#" class="active">Blogs</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="search-user">
+                <div class="search-box">
+                    <input type="text" placeholder="Search programs" id="search-input">
+                    <button id="search-btn"><i class="search-icon">🔍</i></button>
+                </div>
+                <div class="user-profile">👤</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="blog-main container">
+        <h2 class="section-title">Our Fitness Blogs</h2>
+        <p class="subtitle">Fitness & Health Insights</p>
+
+        <section class="top-post-card">
+            <div class="post-image-area">
+            
+                <img src="dc07fc80-27a5-493a-a712-56e251d3cbb6 1.jpg" alt="Healthy Food and Nutrition">
+            </div>
+            <div class="post-content">
+                <h3>Top 5 Nutrition Tips for Faster Recovery</h3>
+                <p>Fuel your body the right way! Learn how balanced meals and proper hydration can speed up recovery and support muscle growth.</p>
+                <br>
+                <h3>10-Minute Workouts for Busy Professionals</h3>
+                <p>No time? No problem. Try these short, high-impact routines you can do anywhere to burn calories and boost stamina.</p>
+            </div>
+        </section>
+
+        <h3 class="section-subtitle">Tips, guides, and motivation to keep you moving strong.</h3>
+        
+        <p class="guide-title">How to Use Wearables to Improve Performance</p>
+
+        <section class="feature-section">
+            <div class="feature-image">
+                <img src="2fa0679e-6be3-4d73-b9a1-ae61c310b39c-removebg-preview 2.jpg" alt="Man using a fitness tracker app">
+                
+            </div>
+            <div class="feature-list">
+                <h3>Top 5 Fitness Apps to Track Your Progress in 2025*</h3>
+                <ol>
+                    <li>From tracking heart rate to sleep cycles, discover how wearables can help *maximize your training efficiency*.</li>
+                    <li>Tracking your progress helps you stay *accountable* and visualize your journey. Even small improvements like an extra rep or faster mile can be powerful motivators.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-column about-us">
+                <h4>About Us</h4>
+                <ul>
+                    <li>Who We Are</li>
+                    <li>Browse Programs</li>
+                    <li>How It Works</li>
+                    <li>Courses</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li>Browse Categories</li>
+                    <li>Premium Blog</li>
+                    <li>FAQs</li>
+                    <li>Shop</li>
+                </ul>
+            </div>
+             <div class="footer-column">
+                <h4>Feature</h4>
+                <ul>
+                    <li>HIIT</li>
+                    <li>Strength/Yoga</li>
+                    <li>Cardio</li>
+                    <li>Running</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Social</h4>
+                <p>123 Main Street, Chennai, TN</p>
+                <p>+91-1234567890</p>
+                <p>email@fitnesscenter.com</p>
+                <p>Follow Us On: [attachment_1](attachment)</p>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            &copy; 2025 Fitness Center. All rights reserved. | Terms & Conditions | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript from script.js goes here
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-btn');
+
+            searchButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    // Simulate a search action
+                    console.log(Searching for: ${searchTerm});
+                    alert(Simulating search for "${searchTerm}".);
+                } else {
+                    alert('Please enter a search term.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

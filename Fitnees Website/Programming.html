@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs</title>
+    
+    <style>
+        
+        :root {
+            --dark-bg: #1e1e1e;
+            --dark-surface: #2a2a2a;
+            --text-color: #f0f0f0;
+            --accent-color: #ffaa00; /* Orange/Yellow for buttons */
+        }
+
+        body {
+            background-color: white;
+            color: var(--text-color);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Navbar */
+.navbar {
+    width: 100%;
+    padding: 15px 40px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.register-btn {
+    padding: 8px 18px;
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+        /* --- Main Layout: Sidebar and Grid --- */
+        .main-content {
+            display: grid;
+            /* Create two columns: a smaller one for the sidebar and a larger one for the grid */
+            grid-template-columns: 300px 1fr; 
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* --- Sidebar Styling (Simplified) --- */
+        .filter-sidebar {
+            padding-right: 20px;
+            /* Placeholder for the left background image */
+            min-height: 80vh;
+            background-color: white; 
+            background-image: ''); /* Replace with a ral image path */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .filter-title {
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5); /* Overlay for text readability */
+            position: absolute; /* Allows it to float over the placeholder image */
+            margin-top: 0;
+            color: white;
+            width: 280px;
+        }
+
+        /* --- Program Grid Styling --- */
+        .program-grid {
+            display: grid;
+            /* Define the 3-column grid for the cards */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px 20px; /* Vertical and horizontal gap between cards */
+        }
+
+        /* Style for the search bar (to span all 3 columns) */
+        .search-container {
+            grid-column: 1 / -1; /* Start at the first column line and end at the last */
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid var(--dark-surface);
+            background-color: var(--dark-surface);
+            color: var(--text-color);
+            border-radius: 4px;
+        }
+
+        .search-button {
+            padding: 12px 15px;
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: -4px; /* Align button next to input */
+        }
+
+
+        /* --- Individual Card Styling --- */
+        .program-card {
+            background-color: var(--dark-surface);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image-container {
+            height: 150px;
+            overflow: hidden;
+            /* Pulls the image to the edges of the card */
+            margin: -15px -15px 15px -15px; 
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h4 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .details {
+            margin: 0 0 5px 0;
+            font-size: 0.9em;
+            color: #bbb;
+        }
+
+        .subscribe-btn {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: auto; /* Pushes the button to the bottom of the card */
+            transition: background-color 0.2s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #ffc24a;
+        }
+
+ /* Footer */
+    footer{
+        background:#ffffff;
+        padding:50px 70px;
+        display:flex;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        border-top:3px solid #dcdcdc;
+    }
+
+    footer .footer-box{
+        flex: 1;
+        min-width:200px;
+        margin:20px;
+    }
+
+    footer img{
+        width:130px;
+        border-radius:50%;
+    }
+
+    footer h2{
+        margin-bottom:15px;
+        font-size:22px;
+        color:#222;
+    }
+
+    footer a, footer p{
+        display:block;
+        color:#333;
+        font-size:16px;
+        margin-bottom:8px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    footer a:hover{
+        color:#ff6600;
+        text-decoration:underline;
+    }
+
+    .social-icons{
+        margin-top:10px;
+    }
+
+    .social-icons i{
+        font-size:22px;
+        margin-right:15px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .social-icons i:hover{
+        color:#ff6600;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar{
+        text-align:center;
+        padding:15px;
+        background:#ffffff;
+        border-top:1px solid #dcdcdc;
+        font-size:16px;
+        color:#333;
+    }
+
+    .bottom-bar a{
+        color:#000;
+        margin:0 5px;
+        font-weight:bold;
+    }
+
+    @media(max-width:800px){
+        footer{
+            text-align:center;
+        }
+        footer img{
+            margin:auto;
+        }
+    }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1200px) {
+            .program-grid {
+                grid-template-columns: repeat(2, 1fr); /* Change to 2 columns */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr; /* Stack sidebar and grid vertically */
+            }
+            .program-grid {
+                grid-template-columns: 1fr; /* Change to 1 column */
+            }
+            .filter-sidebar {
+                padding-right: 0;
+                margin-bottom: 20px;
+                min-height: 200px;
+                position: relative;
+            }
+            .filter-title {
+                position: static;
+                width: auto;
+                background-color: transparent;
+                color: var(--text-color);
+                padding: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+    <header class="navbar">
+        <div class="logo image" >
+
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Tracking</a></li>
+            <li><a href="#">Subscriptions</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <button class="register-btn">Register</button>
+    </header>
+
+<div class="main-content">
+    
+    <aside class="filter-sidebar">
+        <h3 class="filter-title">Filter Categories</h3>
+    </aside>
+
+    <section class="program-grid">
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search programs..." class="search-input">
+            <button class="search-button">🔍</button>
+        </div>
+
+        <article class="program-card" data-program-name="HIIT Fitness">
+            <div class="card-image-container"><img src="30e51ab1-3207-4dcd-bcac-bb9e9d58f8d0 1.jpg" alt="HIIT Fitness"></div>
+            <h4>HIIT Fitness</h4>
+            <p class="details">5 weeks</p>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Personal Training">
+            <div class="card-image-container"><img src="30e51ab1-3207-4dcd-bcac-bb9e9d58f8d0 1.jpg" alt="Personal Training"></div>
+            <h4>Personal Training</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Corporate Wellness">
+            <div class="card-image-container"><img src="e2aeb1cf-dc08-4c01-bb68-0ed79d0a195d 1.jpg" alt="Corporate Wellness"></div>
+            <h4>Corporate wellness</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Nutrition Program">
+            <div class="card-image-container"><img src="If you’re struggling to push yourself past the 5k… 1.jpg" alt="Nutrition Program"></div>
+            <h4>Nutrition Program</h4>
+            <p class="details">6 weeks</p>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Cardio program">
+            <div class="card-image-container"><img src="If you’re struggling to push yourself past the 5k… 1.jpg" alt="Cardio program"></div>
+            <h4>Cardio program</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Healthcare program">
+            <div class="card-image-container"><img src="If you’re struggling to push yourself past the 5k… 1.jpg" alt="Healthcare program"></div>
+            <h4>Healthcare program</h4>
+            <p class="details">5 weeks</p>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Weight loss program">
+            <div class="card-image-container"><img src="30e51ab1-3207-4dcd-bcac-bb9e9d58f8d0 1.jpg" alt="Weight loss program"></div>
+            <h4>weight loss program</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Strength Training">
+            <div class="card-image-container"><img src="e2aeb1cf-dc08-4c01-bb68-0ed79d0a195d 1.jpg" alt="Strength Training"></div>
+            <h4>Strength Training</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+
+        <article class="program-card" data-program-name="Yoga and meditation">
+            <div class="card-image-container"><img src="e2aeb1cf-dc08-4c01-bb68-0ed79d0a195d 1.jpg" alt="Yoga and meditation"></div>
+            <h4>Yoga and meditation</h4>
+            <p class="details">Daily 1 hour session</p>
+            <button class="subscribe-btn">SUBSCRIBE</button>
+        </article>
+        
+    </section>
+</div>
+<!-- ============ FOOTER SECTION =============== -->
+<footer>
+
+    <!-- Logo -->
+    <div class="footer-box">
+        <img src="Gympossible _ Snapchat 1.jpg" alt="Logo">
+    </div>
+
+    <!-- About Us -->
+    <div class="footer-box">
+        <h2>About Us</h2>
+        <a href="#">Who We Are</a>
+        <a href="#">Our Mission</a>
+        <a href="#">How It Works</a>
+        <a href="#">Success</a>
+        <a href="#">Courses</a>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-box">
+        <h2>Quick Links</h2>
+        <a href="#">Browse</a>
+        <a href="#">Packages</a>
+        <a href="#">Categories</a>
+        <a href="#">Support</a>
+        <a href="#">Blog</a>
+    </div>
+
+    <!-- Feature -->
+    <div class="footer-box">
+        <h2>Feature</h2>
+        <a href="#">HIIT</a>
+        <a href="#">Strength Yoga</a>
+        <a href="#">Cardio</a>
+        <a href="#">Cycling</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-box">
+        <h2>Contact & Social</h2>
+        <p>123 Saik Street, Chennai, TN</p>
+        <p>+91-7867980-688</p>
+        <p>Fitness@Fitnesscenter.com</p>
+
+        <h3>Follow Us On :</h3>
+        <div class="social-icons">
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-google"></i>
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+    </div>
+
+</footer>
+
+<!-- Bottom Bar -->
+<div class="bottom-bar">
+    © 2025 Fitness Center. All rights reserved.  
+    <br>
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+</div>
+
+<script >
+    console.log("Fitness Website Loaded Successfully!");
+</script>
+</body>
+</html>
+
+<script>
+    // --- JavaScript for Search Functionality ---
+    
+    // Get the search input element and all program cards
+    const searchInput = document.getElementById('searchInput');
+    const programCards = document.querySelectorAll('.program-card');
+
+    // Add an event listener that runs every time a key is released in the search box
+    searchInput.addEventListener('keyup', (e) => {
+        // Convert the input value to lowercase for case-insensitive search
+        const searchTerm = e.target.value.toLowerCase();
+
+        // Loop through each card to check if it matches the search term
+        programCards.forEach(card => {
+            // Get the program title from the h4 element inside the card
+            const title = card.querySelector('h4').textContent.toLowerCase();
+
+            // Check if the card's title includes the search term
+            if (title.includes(searchTerm)) {
+                // If it matches, show the card
+                card.style.display = 'flex'; 
+            } else {
+                // If it doesn't match, hide the card
+                card.style.display = 'none'; 
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

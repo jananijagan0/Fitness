@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Tracking</title>
+
+    <style>
+        /* * 🎨 CSS Styling 
+         * Mimics the look and layout of the provided image.
+         */
+
+        :root {
+            --primary-color: #ff5722; /* Orange/Red for accents */
+            --text-color: #333;
+            --light-gray: #f9f9f9;
+            --medium-gray: #ccc;
+            --dark-gray: #555;
+            --section-bg: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header/Navigation --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--section-bg);
+            border-bottom: 1px solid #eee;
+            /* Placeholder styles for the complex header in the image */
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            padding: 10px 15px;
+            font-weight: 500;
+        }
+
+        .main-nav .active a {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* --- Main Content Title and Image Area --- */
+        .page-title {
+            text-align: center;
+            margin: 20px 0 40px;
+            font-size: 2em;
+            font-weight: 300;
+        }
+
+        /* Simplified placeholder for the image banner */
+        .image-banner {
+            height: 250px;
+            background: url('placeholder-image.jpg') center center / cover no-repeat; /* Replace with actual image/design */
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        /* --- Selection Menu (Radio Buttons) --- */
+        .selection-menu {
+            display: flex;
+            justify-content: space-around;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .selection-menu label {
+            display: flex;
+            align-items: center;
+            font-size: 1.1em;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Custom Radio Button Style (Red Dot) */
+        .selection-menu input[type="radio"] {
+            /* Hide default radio button */
+            appearance: none;
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 50%;
+            margin-right: 8px;
+            position: relative;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .selection-menu input[type="radio"]:checked {
+            border-color: var(--primary-color);
+        }
+
+        .selection-menu input[type="radio"]:checked::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        /* --- Weekly Progress Tracking Section --- */
+        .progress-section {
+            display: flex;
+            gap: 20px;
+        }
+
+        .tracking-details {
+            flex: 1;
+            padding: 25px;
+            background-color: var(--section-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container {
+            flex: 2;
+            padding: 25px;
+            background-color: var(--section-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h3 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        h4 {
+            color: var(--dark-gray);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .tracking-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tracking-details ul li {
+            padding: 5px 0 5px 25px;
+            position: relative;
+        }
+
+        /* Custom bullet point (Green dot/tick) */
+        .tracking-details ul li::before {
+            content: '•'; /* Use a bullet for simplicity */
+            color: green;
+            font-size: 1.5em;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Chart Header (WEEKLY PROGRESS, data points) */
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .progress-data span {
+            margin-left: 15px;
+        }
+
+        .progress-data .label {
+            color: var(--dark-gray);
+            font-weight: normal;
+        }
+
+        .progress-data .value {
+            color: var(--text-color);
+            font-size: 1.1em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-header">
+        <div class="logo">*FITNESS*</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Programs</a></li>
+                <li class="active"><a href="#">Tracking</a></li>
+                <li><a href="#">Subscriptions</a></li>
+            </ul>
+        </nav>
+        </div>
+
+    <div class="container">
+        <h2 class="page-title">Weekly Progress Tracking</h2>
+        
+        <div class="image-banner" >
+            <img src="0cf22922-662b-4775-96e2-8a96491b05cb 1.jpg">
+            </div>
+
+        <div class="selection-menu">
+            <label><input type="radio" name="program-view"> Daily Guided Workouts</label>
+            <label><input type="radio" name="program-view" checked> Weekly Progress Tracking</label>
+            <label><input type="radio" name="program-view"> Nutrition & Meal Plans</label>
+            <label><input type="radio" name="program-view"> Motivational Challenges</label>
+            <label><input type="radio" name="program-view"> Expert Tips & Coaching</label>
+        </div>
+
+        <div class="progress-section">
+            <div class="tracking-details">
+                <h3>Weekly Progress Tracking</h3>
+
+                <h4>Initial Assessment & Goal Setting</h4>
+                <ul>
+                    <li>Baseline Fitness test (strength, endurance, flexibility)</li>
+                    <li>Body measurements (weight, BMI, waist/hip ratio)</li>
+                    <li>Personalized goal setup (e.g., lose 5kg in 4 weeks)</li>
+                </ul>
+
+                <h4>Performance Milestones</h4>
+                <ul>
+                    <li>7-day streaks</li>
+                    <li>New personal records (e.g., 30-min HIT without stopping)</li>
+                    <li>Nutrition adherence for 5 consecutive days</li>
+                </ul>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    WEEKLY PROGRESS
+                    <div class="progress-data">
+                        <span class="label">Weight</span><span class="value">~0.4 kg</span>
+                        <span class="label">Workouts</span><span class="value">5/7</span>
+                        <span class="label">Steps</span><span class="value">66,700</span>
+                        <span class="label">Calories</span><span class="value">13,320</span>
+                    </div>
+                </div>
+                
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+
+        </div>
+
+    <script>
+        /* * ⚙️ JavaScript for Chart Rendering 
+         * Uses Chart.js to draw the line graph based on the provided data.
+         */
+
+        const progressData = {
+            labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            datasets: [{
+                label: 'Weight (kg)',
+                data: [70, 69.5, 68.8, 68.5, 68.3, 67.9, 67.5], // Example data
+                borderColor: '#ff5722', // Primary color for the line
+                backgroundColor: 'rgba(255, 87, 34, 0.1)', 
+                tension: 0.4, // Smooth curve
+                fill: false, // Don't fill the area below the line
+                pointRadius: 5,
+                pointBackgroundColor: '#ff5722',
+                pointHoverRadius: 7
+            }]
+        };
+
+        const config = {
+            type: 'line',
+            data: progressData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: '#eee' // Light gray grid lines
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false // Hide vertical grid lines
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false // Hide the dataset legend
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    }
+                }
+            }
+        };
+
+        // Render the chart when the window loads
+        window.onload = function() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            new Chart(ctx, config);
+        };
+    </script>
+</body>
+</html>

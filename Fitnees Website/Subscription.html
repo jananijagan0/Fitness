@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions </title>
+
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-color: #e63946; /* A strong red/pink for energy */
+            --secondary-color: #457b9d;
+            --text-color: #333;
+            --light-bg: #f7f7f7;
+            --max-width: 1200px;
+            --success-color: #28a745;
+            --fail-color: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: white; /* Ensure clean background */
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header Styling --- */
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            padding: 10px 15px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .main-nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .search-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 8px 15px;
+            outline: none;
+            flex-grow: 1;
+        }
+
+        .search-box button {
+            background: #fff;
+            color: #333;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .user-profile {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            overflow: hidden;
+        }
+
+        /* --- Main Content & Pricing Cards --- */
+        .subscriptions-main {
+            padding: 20px 20px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 40px 0;
+        }
+
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .price-card {
+            flex: 1;
+            max-width: 350px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .price-card h3 {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .price-card .price {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+            padding: 0;
+        }
+
+        .price-card ul li {
+            padding: 8px 0;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px dotted #f0f0f0;
+        }
+
+        .price-card ul li.checked::before {
+            content: "✅";
+            margin-right: 10px;
+            color: var(--success-color);
+        }
+
+        .price-card ul li.unchecked {
+            color: #999;
+        }
+
+        .price-card ul li.unchecked::before {
+            content: "❌";
+            margin-right: 10px;
+            color: var(--fail-color);
+            opacity: 0.6;
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .cta-button:hover {
+            background-color: #d13240;
+        }
+
+        /* --- Detailed Comparison Section --- */
+        .details-comparison {
+            margin-top: 60px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .plan-details-row, .comparison-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .plan-details-row {
+            background: var(--light-bg);
+            color: var(--text-color);
+            font-weight: bold;
+            padding: 20px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .detail-header {
+            font-size: 1.1em;
+            color: var(--secondary-color);
+        }
+
+        .comparison-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+        }
+
+        .comparison-row:nth-child(even) {
+            background: #fff;
+        }
+
+        .feature-detail {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .check-icon {
+            margin-right: 5px;
+        }
+        
+        /* --- Footer Styling (Simplified) --- */
+        .site-footer {
+            background: #222;
+            color: white;
+            padding-top: 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 30px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .copyright-bar {
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid #444;
+            font-size: 0.9em;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 900px) {
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .price-card {
+                width: 90%;
+                max-width: 400px;
+                margin-bottom: 20px;
+            }
+            /* Comparison table stack on smaller screens */
+            .details-comparison {
+                display: none; /* Hide for cleaner mobile view, usually you'd transform the table */
+            }
+            .main-nav {
+                display: none;
+            }
+            .header-content {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .search-user {
+                order: 3;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">FITNESS</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Programs</a></li>
+                    <li><a href="#">Tracking</a></li>
+                    <li><a href="#" class="active">Subscriptions</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="search-user">
+                <div class="search-box">
+                    <input type="text" placeholder="Search programs" id="search-input">
+                    <button id="search-btn"><i class="search-icon">🔍</i></button>
+                </div>
+                <div class="user-profile">👤</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="subscriptions-main container">
+        <h2 class="section-title">Subscription</h2>
+
+        <section class="pricing-cards">
+            
+            <div class="price-card basic-plan">
+                <h3>Basic Plan</h3>
+                <p class="price">$7/Mon</p>
+                <ul>
+                    <li class="checked">Limited Access only</li>
+                    <li class="checked">Beginner Workouts</li>
+                    <li class="unchecked">20+ Videos</li>
+                    <li class="unchecked">Group Packages</li>
+                    <li class="unchecked">Live Training</li>
+                </ul>
+                <button class="cta-button">Subscribe Now</button>
+            </div>
+
+            <div class="price-card premium-plan">
+                <h3>Premium Plan</h3>
+                <p class="price">$20/Mon</p>
+                <ul>
+                    <li class="checked">Basic to intermediate workouts</li>
+                    <li class="checked">20+ Videos</li>
+                    <li class="checked">Group Packages</li>
+                    <li class="unchecked">Live Training</li>
+                    <li class="unchecked">Nutrition Tracking</li>
+                </ul>
+                <button class="cta-button">Subscribe Now</button>
+            </div>
+
+            <div class="price-card standard-plan">
+                <h3>Standard Plan</h3>
+                <p class="price">$35/Mon</p>
+                <ul>
+                    <li class="checked">Full Access (All levels)</li>
+                    <li class="checked">Access to advanced workouts</li>
+                    <li class="checked">200+ HD Tutorials</li>
+                    <li class="checked">Live Training</li>
+                    <li class="unchecked">Nutrition Tracking</li>
+                </ul>
+                <button class="cta-button">Subscribe Now</button>
+            </div>
+        </section>
+        
+        <section class="details-comparison">
+            <div class="plan-details-row">
+                <div class="detail-header">Basic Plan details</div>
+                <div class="detail-header">Premium Plan details</div>
+                <div class="detail-header">Standard Plan details</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="feature-detail"><span class="check-icon">🟢</span> Limited (Beginner only)</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> Basic to intermediate</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> Full Access (All levels)</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="feature-detail"><span class="check-icon">🟢</span> 10 Videos</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> 20+ Videos</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> 200+ HD Tutorials</div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="feature-detail"><span class="check-icon">🟢</span> Mobile Only</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> Mobile Only</div>
+                <div class="feature-detail"><span class="check-icon">🟢</span> Mobile + Web</div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="feature-detail">₹199/month</div>
+                <div class="feature-detail">₹499/month</div>
+                <div class="feature-detail">₹999/month</div>
+            </div>
+            
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-column about-us">
+                <h4>About Us</h4>
+                </div>
+            <div class="footer-column quick-links">
+                <h4>Quick Links</h4>
+                </div>
+             <div class="footer-column feature">
+                <h4>Feature</h4>
+                </div>
+            <div class="footer-column contact-social">
+                <h4>Contact & Social</h4>
+                </div>
+        </div>
+        <div class="copyright-bar">
+            &copy; 2025 Fitness Center. All rights reserved. | Terms & Conditions | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+        // JAVASCRIPT
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctaButtons = document.querySelectorAll('.cta-button');
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-btn');
+
+            // 1. CTA Button Functionality
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const card = button.closest('.price-card');
+                    const planName = card.querySelector('h3').textContent;
+                    
+                    // Simulation of action
+                    alert(Thank you for choosing the ${planName}! Redirecting to checkout...);
+                });
+            });
+
+            // 2. Search Button Functionality
+            searchButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    console.log(Searching for: ${searchTerm});
+                    alert(Simulating search for"${searchTerm}".);
+                } else {
+                    alert('Please enter a search term.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
